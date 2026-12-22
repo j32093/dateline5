@@ -1,0 +1,12 @@
+[
+  {"name": "BBC News", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "country": "GB"},
+  {"name": "The Guardian", "url": "https://www.theguardian.com/world/rss", "country": "GB"},
+  {"name": "Deutsche Welle", "url": "https://rss.dw.com/rdf/rss-en-all", "country": "DE"},
+  {"name": "France 24", "url": "https://www.france24.com/en/rss", "country": "FR"},
+  {"name": "Al Jazeera", "url": "https://www.aljazeera.com/xml/rss/all.xml", "country": null},
+  {"name": "NHK World", "url": "https://www3.nhk.or.jp/rss/news/cat0.xml", "country": "JP"},
+  {"name": "ABC News Australia", "url": "https://www.abc.net.au/news/feed/51120/rss.xml", "country": "AU"},
+  {"name": "RNZ", "url": "https://www.rnz.co.nz/rss/world.xml", "country": "NZ"},
+  {"name": "CBC News", "url": "https://www.cbc.ca/webfeed/rss/rss-world", "country": "CA"},
+  {"name": "Times of India", "url": "https://timesofindia.indiatimes.com/rssfeedstopstories.cms", "country": "IN"}
+]

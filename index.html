@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dateline: world news by region and topic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Archivo:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#edf0f2;--ink:#14202b;--mut:#56626d;--rule:#c5cdd4;--acc:#0f6b63;--chip:#dfe5e9;--serif:"Newsreader",Georgia,serif;--sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11171c;--ink:#e6ebef;--mut:#94a0aa;--rule:#2b353d;--acc:#5cc4b8;--chip:#1c252c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11171c;--ink:#e6ebef;--mut:#94a0aa;--rule:#2b353d;--acc:#5cc4b8;--chip:#1c252c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1{font:700 clamp(34px,6vw,56px)/1 var(--serif);letter-spacing:-.02em;margin:0}
+.sub{color:var(--mut);margin:8px 0 0;max-width:46ch}
+button,select,input{font:inherit;color:inherit}
+.btn{background:none;border:1px solid var(--rule);border-radius:4px;padding:6px 12px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.bar{border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:12px 0;display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips{overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+.chip{flex:none;border:0;background:var(--chip);padding:7px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip small{color:var(--mut);margin-left:6px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.chip[aria-pressed="true"] small{color:inherit;opacity:.7}
+.tabs{display:flex;gap:20px;overflow-x:auto;border-bottom:1px solid var(--rule)}
+.tab{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:8px 0;cursor:pointer;color:var(--mut)}
+.tab[aria-selected="true"]{color:var(--ink);border-color:var(--acc);font-weight:600}
+.tools{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+select,input[type=search]{background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:7px 10px;min-width:0}
+input[type=search]{width:190px}
+.status{color:var(--mut);font-size:14px;padding:14px 0 4px}
+.lead{padding:18px 0 22px;border-bottom:1px solid var(--rule)}
+.lead h2{font:700 clamp(28px,4.6vw,44px)/1.08 var(--serif);letter-spacing:-.015em;margin:6px 0 10px;max-width:24ch}
+.lead p{font:500 19px/1.5 var(--serif);max-width:60ch;margin:0 0 10px;color:var(--mut)}
+.item{display:grid;grid-template-columns:150px 1fr;gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.dl{font-size:13px;color:var(--mut);line-height:1.4}
+.dl b{display:block;color:var(--ink);font-weight:600;font-variant:small-caps;letter-spacing:.04em;font-size:15px}
+.item h3{font:700 22px/1.2 var(--serif);margin:0 0 6px}
+.item p{margin:0 0 8px;color:var(--mut);max-width:62ch}
+a.t{color:inherit;text-decoration:none}
+a.t:hover{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px;text-decoration-thickness:2px}
+.meta{font-size:13px;color:var(--mut);display:flex;gap:6px 14px;flex-wrap:wrap}
+.tag{color:var(--acc);font-weight:600}
+.empty{padding:48px 0;color:var(--mut)}
+.empty b{color:var(--ink);display:block;font:700 24px var(--serif);margin-bottom:6px}
+footer{color:var(--mut);font-size:13px;padding:28px 0 40px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:4px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+#toast.on{opacity:1}
+@media (max-width:640px){.item{grid-template-columns:1fr}.tools{margin-left:0;width:100%}input[type=search]{flex:1;width:auto}}
+.mapbox{margin:0 0 20px}
+.mapcap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 0 8px;color:var(--mut);font-size:14px}
+#map{display:block;width:100%;height:auto;border:1px solid var(--rule);background:var(--bg)}
+.land{fill:var(--chip);stroke:var(--mut);stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .2s}
+.land:hover{fill:var(--rule)}
+.land.on,.land.on:hover{fill:var(--acc);fill-opacity:.3}
+.dot circle{fill:var(--ink);stroke:var(--bg);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.dot.on circle{fill:var(--acc)}
+.dot text{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:3;stroke-linejoin:round;pointer-events:none}
+.ctry{stroke:var(--mut);stroke-width:.5}
+.ctry.cov{fill:var(--rule)}
+.ctry.on.cov,.ctry.on.cov:hover{fill:var(--acc);fill-opacity:.5}
+.ctry.sel,.ctry.sel:hover{fill:var(--acc);fill-opacity:.9}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.25fr) 270px minmax(0,1fr);gap:24px;align-items:start;margin:0 0 20px}
+.mapwrap .mapbox{margin:0;border-top:2px solid var(--ink);padding-top:10px}
+.stats,.news{border-top:2px solid var(--ink);padding:10px 0 0;max-height:min(720px,85vh);overflow:auto}
+.stats h2,.news>h2{font:700 28px/1.1 var(--serif);margin:0 0 8px}
+.stats h3{font:600 12px var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin:18px 0 6px}
+.sname{font:700 20px/1.2 var(--serif);margin:0 0 8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:14px;margin:0}
+.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:600;text-align:right}
+.srow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:13px;margin:7px 0}
+.sb{grid-column:1/3;height:6px;background:var(--chip);border-radius:3px}
+.sb i{display:block;height:100%;background:var(--acc);border-radius:3px}
+.kv dd .yr{color:var(--mut);font-weight:400;font-size:12px;margin-left:5px}
+.snote{color:var(--mut);font-size:12px;margin:6px 0 0}
+.crow{display:flex;justify-content:space-between;gap:10px;width:100%;background:none;border:0;border-bottom:1px solid var(--rule);padding:9px 0;cursor:pointer;text-align:left;font-size:14px}
+.crow:hover{color:var(--acc)}.crow .cm{color:var(--mut)}
+.news .tools{margin:0 0 6px;width:100%}.news input[type=search]{flex:1;width:auto}
+.news .item{grid-template-columns:1fr;gap:4px;padding:14px 0}
+.news .item h3{font-size:19px}
+.news .lead h2{font-size:26px}.news .lead p{font-size:16px}
+.news .status{padding-top:10px}
+@media (max-width:1100px){.mapwrap{grid-template-columns:minmax(0,1fr) 280px}.news{grid-column:1/-1;max-height:none;overflow:visible}}
+@media (max-width:860px){.mapwrap{grid-template-columns:minmax(0,1fr)}.stats{max-height:none}}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Dateline</h1>
+    <p class="sub">Latest headlines from around the world. Pick a place, pick a topic, then read at the source.</p>
+  </div>
+  <button class="btn" id="theme" aria-label="Toggle dark mode">Dark mode</button>
+</header>
+
+<div class="bar">
+  <div class="row chips" id="conts" role="group" aria-label="Continent"></div>
+  <label class="row" style="gap:6px">Country <select id="country"></select></label>
+</div>
+<div class="mapwrap">
+<section class="mapbox" aria-label="Region map">
+  <div class="mapcap"><span id="maphint"></span><button class="btn" id="mapreset" type="button">Show whole world</button></div>
+  <svg id="map" viewBox="0 0 1000 500" role="group" aria-label="World map. Choose a continent, then a country."></svg>
+</section>
+<aside class="stats" aria-label="Stats"><h2>Stats</h2><div id="statsBody"></div></aside>
+<section class="news" aria-label="Headlines">
+  <h2>Headlines</h2>
+  <div class="tools">
+    <select id="range" aria-label="Time range"><option value="60">Last hour</option><option value="1440">Last 24 hours</option><option value="10080" selected>Last 7 days</option></select>
+    <input type="search" id="q" placeholder="Search headlines" aria-label="Search headlines">
+  </div>
+  <div class="tabs" id="topics" role="tablist" aria-label="Topic"></div>
+  <div class="status" id="status" aria-live="polite"></div>
+  <main id="feed"></main>
+</section>
+</div>
+<footer><span id="updated"></span> Headlines refresh about every 30 minutes. Each headline links to the publisher’s own site.</footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+const C={US:["United States","North America"],CA:["Canada","North America"],MX:["Mexico","North America"],BR:["Brazil","South America"],AR:["Argentina","South America"],CO:["Colombia","South America"],GB:["United Kingdom","Europe"],DE:["Germany","Europe"],FR:["France","Europe"],NG:["Nigeria","Africa"],KE:["Kenya","Africa"],ZA:["South Africa","Africa"],EG:["Egypt","Africa"],IN:["India","Asia"],JP:["Japan","Asia"],CN:["China","Asia"],ID:["Indonesia","Asia"],AE:["United Arab Emirates","Asia"],AU:["Australia","Oceania"],NZ:["New Zealand","Oceania"]};
+const CITY={US:"Washington",CA:"Ottawa",MX:"Mexico City",BR:"São Paulo",AR:"Buenos Aires",CO:"Bogotá",GB:"London",DE:"Berlin",FR:"Paris",NG:"Lagos",KE:"Nairobi",ZA:"Cape Town",EG:"Cairo",IN:"New Delhi",JP:"Tokyo",CN:"Shanghai",ID:"Jakarta",AE:"Dubai",AU:"Sydney",NZ:"Wellington"};
+const CONTS=["North America","South America","Europe","Africa","Asia","Oceania"];
+const TOPICS=["Politics","Business","Tech","Sports","Health","Science","Climate","General"];
+let D=[];
+const $=id=>document.getElementById(id);
+const S={cont:"World",cc:"",topic:"All",range:10080,q:""};
+try{const r=JSON.parse(localStorage.getItem("dateline-region")||"null");if(r&&(r.cont==="World"||CONTS.includes(r.cont))){S.cont=r.cont;S.cc=C[r.cc]?r.cc:""}}catch(e){}
+const inRegion=d=>S.cc?d[0]===S.cc:(S.cont==="World"||C[d[0]][1]===S.cont);
+const ago=m=>m<60?m+"m ago":m<1440?Math.floor(m/60)+"h ago":Math.floor(m/1440)+"d ago";
+function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2400)}
+function save(){try{localStorage.setItem("dateline-region",JSON.stringify({cont:S.cont,cc:S.cc}))}catch(e){}}
+
+function renderControls(){
+  const base=D.filter(d=>d[4]<=S.range&&(S.topic==="All"||d[1]===S.topic));
+  const cw=$("conts");cw.replaceChildren();
+  ["World",...CONTS].forEach(c=>{
+    const n=base.filter(d=>c==="World"||C[d[0]][1]===c).length;
+    const b=mk("button","chip",c);b.type="button";b.setAttribute("aria-pressed",String(!S.cc&&S.cont===c)||"false");
+    b.setAttribute("aria-pressed",String(S.cont===c&&!S.cc));
+    b.append(mk("small","",n));
+    b.onclick=()=>{S.cont=c;S.cc="";save();render()};cw.append(b)});
+  const sel=$("country");sel.replaceChildren();
+  const all=new Option(S.cont==="World"?"All countries":"All of "+S.cont,"");sel.add(all);
+  Object.keys(C).filter(k=>S.cont==="World"||C[k][1]===S.cont).sort((a,b)=>C[a][0].localeCompare(C[b][0])).forEach(k=>sel.add(new Option(C[k][0],k)));
+  sel.value=S.cc;
+  const tw=$("topics");tw.replaceChildren();
+  ["All",...TOPICS].forEach(t=>{
+    const b=mk("button","tab",t);b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",String(S.topic===t));
+    b.onclick=()=>{S.topic=t;render()};tw.append(b)});
+}
+function card(d,lead){
+  const el=mk(lead?"article":"article",lead?"lead":"item");
+  const a=mk("a","t",d[2]);a.href=/^https?:\/\//.test(d[7])?d[7]:"#";a.target="_blank";a.rel="noopener noreferrer";
+  const h=mk(lead?"h2":"h3","");h.append(a);
+  const meta=mk("div","meta");
+  meta.append(mk("span","tag",d[1]));
+  meta.append(mk("span","",d[3]));
+  if(d[5]>0)meta.append(mk("span","","Also reported by "+d[5]+(d[5]===1?" source":" sources")));
+  if(lead){el.append(mk("div","dl",CITY[d[0]]+", "+C[d[0]][0]+" · "+ago(d[4])),h,mk("p","",d[6]),meta);return el}
+  const dl=mk("div","dl");dl.append(mk("b","",CITY[d[0]]),document.createTextNode(C[d[0]][0]+" · "+ago(d[4])));
+  const body=mk("div");body.append(h,mk("p","",d[6]),meta);
+  el.append(dl,body);return el}
+function render(){
+  renderControls();updateMap();renderStats();
+  const q=S.q.trim().toLowerCase();
+  const list=D.filter(d=>inRegion(d)&&d[4]<=S.range&&(S.topic==="All"||d[1]===S.topic)&&(!q||(d[2]+" "+d[6]+" "+d[3]).toLowerCase().includes(q))).sort((a,b)=>a[4]-b[4]);
+  const place=S.cc?C[S.cc][0]:S.cont==="World"?"the world":S.cont;
+  $("status").textContent=list.length+(list.length===1?" headline":" headlines")+" from "+place+(S.topic==="All"?"":" in "+S.topic)+", newest first";
+  const f=$("feed");f.replaceChildren();
+  if(!list.length){const e=mk("div","empty");e.append(mk("b","","No headlines match"),document.createTextNode("Try a longer time range, a different topic, or clear the search box."));f.append(e);return}
+  f.append(card(list[0],true));list.slice(1).forEach(d=>f.append(card(d,false)));
+}
+$("country").onchange=e=>{S.cc=e.target.value;save();render()};
+$("range").onchange=e=>{S.range=+e.target.value;render()};
+$("q").oninput=e=>{S.q=e.target.value;render()};
+$("theme").onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark";$("theme").textContent=dark?"Dark mode":"Light mode"};
+if(matchMedia("(prefers-color-scheme:dark)").matches)$("theme").textContent="Light mode";
+
+// ---- Map (simplified continent outlines, 1000x500 projection) ----
+const P={"North America":["33,67 67,53 153,56 236,50 272,61 328,83 344,106 317,125 289,144 275,167 278,181 267,167 231,175 231,194 250,192 258,192 256,206 269,222 283,228 278,231 261,217 244,211 208,194 194,183 181,167 175,158 156,139 156,117 125,92 83,83 42,83","297,33 333,22 417,19 444,42 439,56 389,72 361,67 339,42"],
+"South America":["283,228 300,217 328,222 361,250 403,267 392,292 367,322 339,356 319,375 311,400 292,389 297,361 303,333 306,300 289,289 275,264 278,250 286,239"],
+"Europe":["472,150 475,131 494,117 508,108 522,100 514,78 542,58 578,53 611,61 667,58 667,111 625,133 578,136 567,147 550,139 542,144 533,128 508,131 486,150","486,111 503,108 500,97 492,89 483,94"],
+"Africa":["483,150 528,147 589,164 594,175 619,217 642,217 611,256 611,292 597,319 556,347 533,300 536,264 525,239 478,239 453,211 453,192 472,167","622,286 639,292 631,319 619,311"],
+"Asia":["572,139 600,150 594,169 608,189 619,214 644,206 661,189 672,181 689,186 703,197 714,228 722,208 744,189 756,194 772,222 781,244 789,247 794,222 800,200 806,192 833,167 839,139 856,144 861,131 889,111 894,86 944,83 972,67 1000,61 861,50 806,36 750,39 694,47 667,58 667,111 625,133","861,164 878,153 894,139 903,128 892,133 878,150 868,160","764,236 794,269 783,272 761,244","797,270 820,276 818,268 800,265","803,247 825,228 831,247 819,264 806,258"],
+"Oceania":["817,311 839,300 861,283 881,283 894,281 906,303 925,325 917,353 892,356 875,344 858,339 819,344","978,347 994,356 986,364 975,378 964,378 972,361","892,258 917,267 908,275 892,272"]};
+const DOT={US:[228,142],CA:[222,92],MX:[217,186],BR:[356,278],AR:[322,347],CO:[294,239],GB:[494,100],DE:[528,108],FR:[506,119],NG:[522,225],KE:[606,250],ZA:[567,333],EG:[583,178],IN:[717,189],JP:[883,147],CN:[789,153],ID:[808,270],AE:[650,183],AU:[872,319],NZ:[981,364]};
+const VB={"World":[0,0,1000,500],"North America":[20,30,360,180],"South America":[140,215,380,190],"Europe":[450,20,380,190],"Africa":[360,145,480,240],"Asia":[560,40,460,230],"Oceania":[760,250,270,135]};
+const map=$("map"),NS="http://www.w3.org/2000/svg";
+function sv(tag,at){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);return e}
+const land=sv("g",{}),dots=sv("g",{});map.append(land,dots);
+Object.keys(P).forEach(c=>P[c].forEach(pts=>{
+  const p=sv("polygon",{points:pts,class:"land","data-c":c,tabindex:0,role:"button","aria-label":c});
+  const pick=()=>{S.cont=c;S.cc="";save();render()};
+  p.onclick=pick;p.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}};land.append(p)}));
+let cur=VB.World.slice(),tgt=null,anim;
+function zoomTo(t){
+  if(tgt===t)return;tgt=t;cancelAnimationFrame(anim);
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){cur=t.slice();map.setAttribute("viewBox",cur.join(" "));return}
+  const from=cur.slice(),t0=performance.now();
+  const step=now=>{const k=Math.min(1,(now-t0)/450),e=1-Math.pow(1-k,3);cur=from.map((v,i)=>v+(t[i]-v)*e);map.setAttribute("viewBox",cur.join(" "));if(k<1)anim=requestAnimationFrame(step)};
+  anim=requestAnimationFrame(step)}
+function updateMap(){
+  const t=VB[S.cont];
+  land.querySelectorAll(".land").forEach(p=>{p.classList.toggle("on",p.dataset.c===S.cont);p.classList.toggle("sel",!!S.cc&&p.dataset.cc===S.cc)});
+  dots.replaceChildren();
+  const r=t[2]/110;
+  if(S.cont!=="World")Object.keys(C).filter(k=>C[k][1]===S.cont&&DOT[k]).forEach(k=>{
+    const g=sv("g",{class:"dot"+(S.cc===k?" on":""),tabindex:0,role:"button","aria-label":C[k][0],style:"cursor:pointer"});
+    const x=DOT[k][0],y=DOT[k][1];
+    g.append(sv("circle",{cx:x,cy:y,r:S.cc===k?r*1.6:r}));
+    const tx=sv("text",{x:x+r*2,y:y+r*.6,"font-size":t[2]/40,"font-family":"Archivo,system-ui,sans-serif"});tx.textContent=C[k][0];g.append(tx);
+    const pick=()=>{S.cc=k;save();render()};
+    g.onclick=pick;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}};dots.append(g)});
+  zoomTo(t);
+  $("maphint").textContent=S.cc?"Showing "+C[S.cc][0]+". Click another dot or use the country list.":S.cont==="World"?"Click a continent to zoom in.":S.cont+": click a country dot, or choose one from the list.";
+  $("mapreset").hidden=S.cont==="World";
+}
+
+// ---- Stats panel: economy and population from the World Bank (data/stats.json); ethnicity, religion, currency from data/demographics.json ----
+let WB=null,DEMO={};
+const NUM2A2={};"004AF 008AL 010AQ 012DZ 016AS 020AD 024AO 028AG 031AZ 032AR 036AU 040AT 044BS 048BH 050BD 051AM 052BB 056BE 060BM 064BT 068BO 070BA 072BW 076BR 084BZ 086IO 090SB 092VG 096BN 100BG 104MM 108BI 112BY 116KH 120CM 124CA 132CV 136KY 140CF 144LK 148TD 152CL 156CN 158TW 170CO 174KM 175YT 178CG 180CD 184CK 188CR 191HR 192CU 196CY 203CZ 204BJ 208DK 212DM 214DO 218EC 222SV 226GQ 231ET 232ER 233EE 234FO 238FK 239GS 242FJ 246FI 248AX 250FR 258PF 260TF 262DJ 266GA 268GE 270GM 275PS 276DE 288GH 296KI 300GR 304GL 308GD 312GP 316GU 320GT 324GN 328GY 332HT 334HM 336VA 340HN 344HK 348HU 352IS 356IN 360ID 364IR 368IQ 372IE 376IL 380IT 384CI 388JM 392JP 398KZ 400JO 404KE 408KP 410KR 414KW 417KG 418LA 422LB 426LS 428LV 430LR 434LY 438LI 440LT 442LU 446MO 450MG 454MW 458MY 462MV 466ML 470MT 474MQ 478MR 480MU 484MX 492MC 496MN 498MD 499ME 500MS 504MA 508MZ 512OM 516NA 520NR 524NP 528NL 531CW 533AW 534SX 540NC 548VU 554NZ 558NI 562NE 566NG 570NU 574NF 578NO 580MP 583FM 584MH 585PW 586PK 591PA 598PG 600PY 604PE 608PH 612PN 616PL 620PT 624GW 626TL 630PR 634QA 638RE 642RO 643RU 646RW 652BL 654SH 659KN 660AI 662LC 663MF 666PM 670VC 674SM 678ST 682SA 686SN 688RS 690SC 694SL 702SG 703SK 704VN 705SI 706SO 710ZA 716ZW 724ES 728SS 729SD 732EH 740SR 748SZ 752SE 756CH 760SY 762TJ 764TH 768TG 772TK 776TO 780TT 784AE 788TN 792TR 795TM 796TC 798TV 800UG 804UA 807MK 818EG 826GB 831GG 832JE 833IM 834TZ 840US 850VI 854BF 858UY 860UZ 862VE 876WF 882WS 887YE 894ZM".split(" ").forEach(x=>{NUM2A2[x.slice(0,3)]=x.slice(3)});
+const NICE={"Dem. Rep. Congo":"DR Congo","Bosnia and Herz.":"Bosnia and Herzegovina","St. Vin. and Gren.":"St Vincent and the Grenadines","Antigua and Barb.":"Antigua and Barbuda","Fr. Polynesia":"French Polynesia","Wallis and Futuna Is.":"Wallis and Futuna","Faeroe Is.":"Faroe Islands","U.S. Virgin Is.":"US Virgin Islands","Turks and Caicos Is.":"Turks and Caicos","Cayman Is.":"Cayman Islands","Macedonia":"North Macedonia","St. Pierre and Miquelon":"St Pierre and Miquelon","St. Kitts and Nevis":"St Kitts and Nevis","Falkland Is.":"Falkland Islands","British Virgin Is.":"British Virgin Islands"};
+const nice=n=>NICE[n]||n.replace(/ Rep\./," Republic").replace(/ Is\./," Islands").replace(/^S\. /,"South ").replace(/^N\. /,"Northern ").replace(/^W\. /,"Western ").replace(/^Eq\. /,"Equatorial ");
+const SKIP=new Set(["Heard I. and McDonald Is.","S. Geo. and the Is.","Siachen Glacier","Indian Ocean Ter.","Pitcairn Is.","Br. Indian Ocean Ter."]);
+const parseRows=s=>s.split("|").map(x=>{const i=x.lastIndexOf(" ");return[x.slice(0,i),+x.slice(i+1)]});
+const fmtPop=v=>v>=1e9?(v/1e9).toFixed(2)+" billion":v>=1e6?(v/1e6).toFixed(v>=1e8?0:1)+" million":Math.round(v).toLocaleString("en-US");
+const fmtGdp=v=>v>=1e12?"$"+(v/1e12).toFixed(2)+" trillion":v>=1e9?"$"+(v/1e9).toFixed(1)+" billion":v>=1e6?"$"+(v/1e6).toFixed(1)+" million":"$"+Math.round(v).toLocaleString("en-US");
+const fmtPct=(v,sign)=>(sign&&v>0?"+":"")+v.toFixed(1)+"%";
+function statSection(parent,title,rows,note){
+  parent.append(mk("h3","",title));
+  parseRows(rows).forEach(r=>{
+    const row=mk("div","srow");row.append(mk("span","",r[0]),mk("span","",r[1]+"%"));
+    const sb=mk("div","sb");const i=document.createElement("i");i.style.width=Math.min(100,r[1])+"%";sb.append(i);row.append(sb);parent.append(row)});
+  parent.append(mk("p","snote",note));
+}
+function kvRow(kv,label,f,fmt){
+  const dd=mk("dd","",f?fmt(f[0]):"n/a");
+  if(f&&f[1])dd.append(mk("span","yr","("+f[1]+")"));
+  kv.append(mk("dt","",label),dd);
+}
+function renderStats(){
+  const b=$("statsBody");b.replaceChildren();
+  if(S.cc){
+    const w=WB&&WB.countries[S.cc],dm=DEMO[S.cc];
+    b.append(mk("p","sname",C[S.cc][0]));
+    if(w){
+      const kv=mk("dl","kv");
+      if(w.capital)kv.append(mk("dt","","Capital"),mk("dd","",w.capital));
+      kvRow(kv,"Population",w.pop,fmtPop);
+      kvRow(kv,"GDP (current US$)",w.gdp,fmtGdp);
+      kvRow(kv,"GDP per person",w.pc,v=>"$"+Math.round(v).toLocaleString("en-US"));
+      kvRow(kv,"Real GDP growth",w.gr,v=>fmtPct(v,true));
+      kvRow(kv,"Inflation",w.inf,v=>fmtPct(v));
+      kvRow(kv,"Unemployment",w.un,v=>fmtPct(v));
+      if(w.income)kv.append(mk("dt","","Income group"),mk("dd","",w.income));
+      const cur=(dm&&dm.cur)||w.cur;if(cur)kv.append(mk("dt","","Currency"),mk("dd","",cur));
+      b.append(kv);
+    }else b.append(mk("p","snote",WB?"No figures are available for this place.":"Economic figures aren’t loaded yet. They arrive with the scheduled data refresh."));
+    if(dm){statSection(b,"Ethnicity",dm.eth,dm.ethN);statSection(b,"Religion",dm.rel,dm.relN)}
+    else b.append(mk("h3","","Ethnicity and religion"),mk("p","snote","The World Bank doesn’t publish these. Add this country to data/demographics.json to show them here."));
+    const credit=(WB&&WB.attribution)||"Population and economy: The World Bank: World Development Indicators (CC BY 4.0).";
+    const upd=WB&&WB.generated?" Fetched "+WB.generated.slice(0,10)+". A year in brackets is the latest available for that figure.":"";
+    b.append(mk("p","snote",credit+upd+" Ethnicity and religion: rounded figures from the latest census or survey, years vary."));
+  }else if(S.cont!=="World"){
+    b.append(mk("p","snote","Choose a country to see its stats."));
+    Object.keys(C).filter(k=>C[k][1]===S.cont).sort((x,y)=>C[x][0].localeCompare(C[y][0])).forEach(k=>{
+      const w=WB&&WB.countries[k];
+      const r=mk("button","crow");r.type="button";r.append(mk("span","",C[k][0]),mk("span","cm",w&&w.pop?fmtPop(w.pop[0]):""));
+      r.onclick=()=>{S.cc=k;save();render()};b.append(r)});
+  }else{
+    b.append(mk("p","snote","Select a continent on the map, then a country, to see its population, economy, ethnicity and religion."));
+  }
+}
+function loadStats(){
+  const j=u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>null);
+  Promise.all([j("data/stats.json"),j("data/demographics.json")]).then(r=>{WB=r[0];DEMO=r[1]||{};renderStats()});
+}
+
+// ---- Real country borders (Natural Earth via world-atlas TopoJSON, downloaded at build time into data/world.json) ----
+const ID2CC={"840":"US","124":"CA","484":"MX","076":"BR","032":"AR","170":"CO","826":"GB","276":"DE","250":"FR","566":"NG","404":"KE","710":"ZA","818":"EG","356":"IN","392":"JP","156":"CN","360":"ID","784":"AE","036":"AU","554":"NZ"};
+const CONT_OF={};
+Object.entries({
+"Africa":"São Tomé and Principe|Seychelles|Mauritius|Comoros|Cabo Verde|Saint Helena|Algeria|Angola|Benin|Botswana|Burkina Faso|Burundi|Cameroon|Central African Rep.|Chad|Congo|Dem. Rep. Congo|Côte d'Ivoire|Djibouti|Egypt|Eq. Guinea|Eritrea|eSwatini|Ethiopia|Gabon|Gambia|Ghana|Guinea|Guinea-Bissau|Kenya|Lesotho|Liberia|Libya|Madagascar|Malawi|Mali|Mauritania|Morocco|Mozambique|Namibia|Niger|Nigeria|Rwanda|Senegal|Sierra Leone|Somalia|Somaliland|South Africa|S. Sudan|Sudan|Tanzania|Togo|Tunisia|Uganda|W. Sahara|Zambia|Zimbabwe",
+"Asia":"South Korea|Singapore|Maldives|Macao|Hong Kong|Bahrain|Siachen Glacier|Afghanistan|Armenia|Azerbaijan|Bangladesh|Bhutan|Brunei|Cambodia|China|Cyprus|N. Cyprus|Georgia|India|Indonesia|Iran|Iraq|Israel|Japan|Jordan|Kazakhstan|Kuwait|Kyrgyzstan|Laos|Lebanon|Malaysia|Mongolia|Myanmar|Nepal|North Korea|Oman|Pakistan|Palestine|Philippines|Qatar|Saudi Arabia|S. Korea|Sri Lanka|Syria|Taiwan|Tajikistan|Thailand|Timor-Leste|Turkey|Turkmenistan|United Arab Emirates|Uzbekistan|Vietnam|Yemen",
+"Europe":"Vatican|San Marino|Monaco|Malta|Liechtenstein|Andorra|Jersey|Guernsey|Isle of Man|Åland|Faeroe Is.|Albania|Austria|Belarus|Belgium|Bosnia and Herz.|Bulgaria|Croatia|Czechia|Denmark|Estonia|Finland|France|Germany|Greece|Hungary|Iceland|Ireland|Italy|Kosovo|Latvia|Lithuania|Luxembourg|Macedonia|North Macedonia|Moldova|Montenegro|Netherlands|Norway|Poland|Portugal|Romania|Russia|Serbia|Slovakia|Slovenia|Spain|Sweden|Switzerland|Ukraine|United Kingdom",
+"North America":"Anguilla|Cayman Is.|Bermuda|British Virgin Is.|Turks and Caicos Is.|Montserrat|Aruba|Curaçao|Sint Maarten|St-Martin|St-Barthélemy|U.S. Virgin Is.|Saint Lucia|St. Vin. and Gren.|St. Kitts and Nevis|Grenada|Dominica|Barbados|Antigua and Barb.|St. Pierre and Miquelon|Bahamas|Belize|Canada|Costa Rica|Cuba|Dominican Rep.|El Salvador|Greenland|Guatemala|Haiti|Honduras|Jamaica|Mexico|Nicaragua|Panama|Puerto Rico|Trinidad and Tobago|United States of America",
+"South America":"S. Geo. and the Is.|Argentina|Bolivia|Brazil|Chile|Colombia|Ecuador|Falkland Is.|Guyana|Paraguay|Peru|Suriname|Uruguay|Venezuela",
+"Oceania":"Micronesia|Marshall Is.|N. Mariana Is.|Guam|American Samoa|Pitcairn Is.|Tonga|Samoa|Palau|Niue|Cook Is.|Nauru|Kiribati|Wallis and Futuna Is.|Fr. Polynesia|Heard I. and McDonald Is.|Norfolk Island|Indian Ocean Ter.|Australia|Fiji|New Caledonia|New Zealand|Papua New Guinea|Solomon Is.|Vanuatu"
+}).forEach(([c,l])=>l.split("|").forEach(n=>CONT_OF[n]=c));
+function decodeTopo(t){
+  const k=t.transform,arcs=t.arcs.map(a=>{let x=0,y=0;return a.map(p=>{x+=p[0];y+=p[1];return k?[x*k.scale[0]+k.translate[0],y*k.scale[1]+k.translate[1]]:[x,y]})});
+  const ring=idx=>{let out=[];idx.forEach(i=>{const a=i<0?arcs[~i].slice().reverse():arcs[i];out=out.concat(out.length?a.slice(1):a)});return out};
+  const obj=t.objects.countries||t.objects[Object.keys(t.objects)[0]];
+  return obj.geometries.map(g=>({id:String(g.id==null?"":g.id),name:(g.properties&&g.properties.name)||"",
+    polys:g.type==="Polygon"?[g.arcs.map(ring)]:g.type==="MultiPolygon"?g.arcs.map(p=>p.map(ring)):[]}));
+}
+function ringPath(r){
+  let off=0,prev=null,pts=[],mn=1e9,mx=-1e9;
+  r.forEach(q=>{let lo=q[0]+off;
+    if(prev!==null){while(lo-prev>180){off-=360;lo-=360}while(prev-lo>180){off+=360;lo+=360}}
+    prev=lo;pts.push([lo,q[1]]);if(lo<mn)mn=lo;if(lo>mx)mx=lo});
+  const seg=sh=>"M"+pts.map(p=>((p[0]+sh+180)*1000/360).toFixed(1)+","+((90-p[1])*500/180).toFixed(1)).join("L")+"Z";
+  let d=seg(0);if(mx>180)d+=seg(-360);if(mn<-180)d+=seg(360);return d}
+function loadBorders(){
+  fetch("data/world.json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json").then(r=>{if(!r.ok)throw 0;return r.json()})).then(t=>{
+    const frag=document.createDocumentFragment();
+    decodeTopo(t).filter(s=>s.name!=="Antarctica"&&s.name!=="Fr. S. Antarctic Lands").forEach(s=>{
+      let cc=ID2CC[s.id]||"";const cn=CONT_OF[s.name]||"";
+      if(!cc&&cn&&!SKIP.has(s.name)){cc=NUM2A2[s.id]||(s.name==="Kosovo"?"XK":"");if(cc&&!C[cc])C[cc]=[nice(s.name),cn]}
+      const cont=cc?C[cc][1]:cn;
+      let d="";
+      s.polys.forEach(p=>p.forEach(r=>{d+=ringPath(r)}));
+      const el=sv("path",{d:d,class:"land ctry"+(cc?" cov":""),"data-c":cont,"data-cc":cc,"aria-label":cc?C[cc][0]:s.name});
+      if(cc){el.setAttribute("tabindex","0");el.setAttribute("role","button")}
+      const pick=()=>{
+        if(!cont){toast(s.name+" is not on the map yet");return}
+        if(S.cont!==cont){S.cont=cont;S.cc=""}
+        else if(cc)S.cc=cc;
+        else{toast("No headlines for "+s.name+" yet");return}
+        save();render()};
+      el.onclick=pick;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}};
+      frag.append(el)});
+    land.replaceChildren(frag);render();
+  }).catch(()=>{});
+}
+$("mapreset").onclick=()=>{S.cont="World";S.cc="";save();render()};
+render();loadBorders();loadStats();
+fetch("data/news.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
+  const now=Date.now();
+  D=j.articles.filter(a=>C[a.cc]).map(a=>[a.cc,a.topic,a.title,a.source,Math.max(0,Math.round((now-Date.parse(a.published))/60000)),a.also||0,a.snippet,a.url]);
+  const u=new Date(j.generated);$("updated").textContent=isNaN(u)?"":"Updated "+u.toLocaleString([],{dateStyle:"medium",timeStyle:"short"})+".";
+  render();
+}).catch(()=>{$("status").textContent="Could not load headlines. Make sure data/news.json exists and the site is served over http(s).";});
+</script>
+</body>
+</html>

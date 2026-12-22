@@ -1,0 +1,142 @@
+{
+ "US": {
+  "cur": "US dollar (USD)",
+  "eth": "White (non-Hispanic) 58|Hispanic or Latino 19|Black 13|Asian 6|Multiracial or other 4",
+  "ethN": "Race and ethnicity, US Census-style categories (approx.)",
+  "rel": "Christian 62|No religion 29|Other or not stated 9",
+  "relN": "Pew Research survey, 2023-24 (approx.)"
+ },
+ "CA": {
+  "cur": "Canadian dollar (CAD)",
+  "eth": "White 69|South Asian 7|Chinese 5|Black 4|Other visible minorities 10|Indigenous 5",
+  "ethN": "2021 census population groups (approx.)",
+  "rel": "Christian 53|No religion 35|Muslim 5|Hindu 2|Sikh 2|Other 3",
+  "relN": "2021 census (approx.)"
+ },
+ "MX": {
+  "cur": "Mexican peso (MXN)",
+  "eth": "Mestizo 62|Mostly Indigenous 21|Indigenous 7|Other 10",
+  "ethN": "Older self-description survey estimate (approx.)",
+  "rel": "Catholic 78|Protestant or evangelical 11|No religion 8|Other 3",
+  "relN": "2020 census (approx.)"
+ },
+ "BR": {
+  "cur": "Brazilian real (BRL)",
+  "eth": "Pardo (mixed) 45|White 44|Black 10|Indigenous 0.6|Asian 0.4",
+  "ethN": "2022 census, self-declared colour or race (approx.)",
+  "rel": "Catholic 57|Evangelical 27|No religion 9|Other 7",
+  "relN": "2022 census (approx.)"
+ },
+ "AR": {
+  "cur": "Argentine peso (ARS)",
+  "eth": "European descent and mestizo 97|Indigenous 2.4|Afro-Argentine 0.4",
+  "ethN": "Older census-based estimate (approx.)",
+  "rel": "Catholic 63|Evangelical 15|No religion 19|Other 3",
+  "relN": "2019 national survey (approx.)"
+ },
+ "CO": {
+  "cur": "Colombian peso (COP)",
+  "eth": "Mestizo and White 87.5|Afro-Colombian 6.8|Indigenous 4.3|Other 1.4",
+  "ethN": "2018 census (approx.)",
+  "rel": "Catholic 73|Protestant or evangelical 15|No religion 9|Other 3",
+  "relN": "Survey estimates (approx.)"
+ },
+ "GB": {
+  "cur": "Pound sterling (GBP)",
+  "eth": "White 82|Asian 9|Black 4|Mixed 3|Other 2",
+  "ethN": "England and Wales, 2021 census (approx.)",
+  "rel": "Christian 46|No religion 37|Muslim 7|Hindu 2|Other or not stated 8",
+  "relN": "England and Wales, 2021 census (approx.)"
+ },
+ "DE": {
+  "cur": "Euro (EUR)",
+  "eth": "No migration background 70|Migration background 30",
+  "ethN": "Germany does not record ethnicity, so this shows migration background (approx.)",
+  "rel": "Catholic 25|Protestant 23|Muslim 6|No religion or other 46",
+  "relN": "2022 census and surveys (approx.)"
+ },
+ "FR": {
+  "cur": "Euro (EUR)",
+  "eth": "Born in France 89|Born abroad 11",
+  "ethN": "France collects no ethnic statistics, so this shows place of birth (approx.)",
+  "rel": "Catholic 47|No religion 39|Muslim 10|Other 4",
+  "relN": "Not in official statistics; survey estimates (approx.)"
+ },
+ "NG": {
+  "cur": "Naira (NGN)",
+  "eth": "Hausa 30|Yoruba 15.5|Igbo 15|Fulani 6|Other groups 33",
+  "ethN": "Estimate; over 250 groups (approx.)",
+  "rel": "Muslim 53.5|Christian 46|Other 0.5",
+  "relN": "Survey estimates (approx.)"
+ },
+ "KE": {
+  "cur": "Kenyan shilling (KES)",
+  "eth": "Kikuyu 17|Luhya 14|Kalenjin 13|Luo 11|Kamba 10|Other groups 35",
+  "ethN": "2019 census (approx.)",
+  "rel": "Christian 86|Muslim 11|Other or none 3",
+  "relN": "2019 census (approx.)"
+ },
+ "ZA": {
+  "cur": "Rand (ZAR)",
+  "eth": "Black African 81.4|Coloured 8.2|White 7.3|Indian or Asian 2.7|Other 0.4",
+  "ethN": "2022 census population groups (approx.)",
+  "rel": "Christian 85|No religion 6|Traditional or ancestral 5|Muslim 2|Other 2",
+  "relN": "Survey estimates (approx.)"
+ },
+ "EG": {
+  "cur": "Egyptian pound (EGP)",
+  "eth": "Egyptian 99.7|Other 0.3",
+  "ethN": "Estimate (approx.)",
+  "rel": "Muslim 90|Christian 10",
+  "relN": "Estimates; no recent official figure"
+ },
+ "IN": {
+  "cur": "Indian rupee (INR)",
+  "eth": "Indo-Aryan 72|Dravidian 25|Other 3",
+  "ethN": "Rough, dated ethnolinguistic estimate; India's census records no ethnicity",
+  "rel": "Hindu 80|Muslim 14|Christian 2.3|Sikh 1.7|Other 2",
+  "relN": "2011 census (approx.)"
+ },
+ "JP": {
+  "cur": "Yen (JPY)",
+  "eth": "Japanese 97|Foreign nationals 3",
+  "ethN": "Largest foreign groups: Chinese, Vietnamese, Korean (approx.)",
+  "rel": "Shinto 48.6|Buddhist 46.4|Christian 1.1|Other 3.9",
+  "relN": "Affiliations overlap: many people follow both Shinto and Buddhist customs (approx.)"
+ },
+ "CN": {
+  "cur": "Renminbi yuan (CNY)",
+  "eth": "Han 91|Zhuang 1|Other minorities 8",
+  "ethN": "2020 census (approx.); 55 recognised minority groups",
+  "rel": "No religion 52|Folk religion 22|Buddhist 18|Christian 5|Muslim 2|Other 1",
+  "relN": "Survey estimates; official figures differ (approx.)"
+ },
+ "ID": {
+  "cur": "Rupiah (IDR)",
+  "eth": "Javanese 40|Sundanese 15.5|Malay 3.7|Batak 3.6|Other groups 37",
+  "ethN": "2010 census (approx.)",
+  "rel": "Muslim 87|Protestant 7|Catholic 3|Hindu 2|Other 1",
+  "relN": "Census-based estimates (approx.)"
+ },
+ "AE": {
+  "cur": "Dirham (AED)",
+  "eth": "South Asian 59|Emirati 12|Egyptian 10|Filipino 6|Other nationalities 13",
+  "ethN": "Residents by nationality group, older estimate (approx.)",
+  "rel": "Muslim 76|Christian 9|Other 15",
+  "relN": "Older estimate (approx.)"
+ },
+ "AU": {
+  "cur": "Australian dollar (AUD)",
+  "eth": "English 33|Australian 30|Irish 10|Scottish 9|Chinese 5.5|Aboriginal and Torres Strait Islander 3.8",
+  "ethN": "2021 census ancestry; people can name two, so shares overlap (approx.)",
+  "rel": "Christian 44|No religion 39|Muslim 3|Hindu 3|Buddhist 2|Other or not stated 9",
+  "relN": "2021 census (approx.)"
+ },
+ "NZ": {
+  "cur": "New Zealand dollar (NZD)",
+  "eth": "European 68|Maori 18|Asian 17|Pacific peoples 9|Middle Eastern, Latin American, African 3",
+  "ethN": "2023 census; people can pick more than one, so shares overlap (approx.)",
+  "rel": "No religion 51|Christian 32|Hindu 3|Muslim 2|Buddhist 1",
+  "relN": "2023 census (approx.)"
+ }
+}
