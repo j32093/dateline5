@@ -1,0 +1,61 @@
+name: Refresh news and deploy
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # every 30 minutes (GitHub may delay runs)
+  workflow_dispatch:          # lets you run it by hand from the Actions tab
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch headlines
+        run: python scripts/fetch_news.py --feeds feeds.json --out data/news.json
+      - name: Work out the current week
+        id: week
+        run: echo "week=$(date -u +%G-W%V)" >> "$GITHUB_OUTPUT"
+      - name: Restore last good World Bank stats
+        uses: actions/cache@v4
+        with:
+          path: data/stats.json
+          key: stats-${{ steps.week.outputs.week }}
+          restore-keys: stats-
+      - name: Fetch World Bank stats (refreshes at most weekly)
+        continue-on-error: true
+        run: python scripts/fetch_stats.py --out data/stats.json --max-age-days 7
+      - name: Download country borders (Natural Earth, public domain)
+        run: curl -fsSL --retry 3 -o data/world.json https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json || echo "Border download failed; the site will fall back to the simple map"
+      - name: Assemble site
+        run: |
+          mkdir _site
+          cp index.html _site/
+          cp -r data _site/data
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
